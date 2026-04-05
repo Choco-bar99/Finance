@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block main %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h2>Create Account</h2>
+            <p>Join C$50 Finance and start your investment journey</p>
+        </div>
+
+        <form action="/register" method="post">
+            <!-- Username -->
+            <div class="form-floating mb-3">
+                <input autocomplete="off" autofocus class="form-control custom-input" id="username" name="username" placeholder="Username" type="text" required>
+                <label for="username">Username</label>
+            </div>
+
+            <!-- Password -->
+            <div class="form-floating mb-3">
+                <input class="form-control custom-input" id="password" name="password" placeholder="Password" type="password" required>
+                <label for="password">Password</label>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-floating mb-4">
+                <input class="form-control custom-input" id="confirmation" name="confirmation" placeholder="Confirm Password" type="password" required>
+                <label for="confirmation">Confirm Password</label>
+            </div>
+            
+            <button class="btn btn-auth w-100" type="submit">Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Already have an account? <a href="/login">Log In</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
