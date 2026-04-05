@@ -1,0 +1,383 @@
+/* --- 1. 你的原創品牌顏色 (保留並優化) --- */
+nav .navbar-brand {
+    font-size: 1.8rem; /* 稍微縮小一點點以符合現代 UI 比例 */
+    font-weight: 700;
+}
+nav .navbar-brand .blue   { color: #537fbe; }
+nav .navbar-brand .red    { color: #ea433b; }
+nav .navbar-brand .yellow { color: #f5b82e; }
+nav .navbar-brand .green  { color: #2e944b; }
+
+/* --- 2. 全域深色主題變數 --- */
+:root {
+    --bg-body: #0d0f17;          /* 更加深邃的底色 */
+    --card-bg: #161a26;          /* 卡片背景 */
+    --border-color: #242938;     /* 邊框線 */
+    --text-main: #ffffff;
+    --text-dim: #94a3b8;
+    --accent-blue: #4f8ef7;
+    --profit-green: #4ade80;     /* 亮綠色 (漲) */
+    --loss-red: #f87171;         /* 亮紅色 (跌) */
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-family: 'Inter', -apple-system, sans-serif;
+    margin: 0;
+}
+
+/* --- 3. 佈局元件 --- */
+.navbar {
+    background-color: var(--bg-body) !important;
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.8rem 1.5rem;
+}
+
+/* 資產總額區塊 */
+.portfolio-header { margin: 2rem 0; text-align: left; }
+.portfolio-label { color: var(--text-dim); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.portfolio-badge { background: rgba(74, 222, 128, 0.1); color: var(--profit-green); font-size: 0.65rem; padding: 2px 8px; border-radius: 4px; vertical-align: middle; margin-left: 8px; }
+.portfolio-total { font-size: 2.8rem; font-weight: 700; margin: 0.5rem 0; letter-spacing: -1px; }
+.portfolio-sub { color: var(--text-dim); font-size: 0.9rem; }
+.cash-chip { background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 20px; }
+
+/* 圖表卡片區 (Grid 佈局) */
+.chart-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 2rem;
+}
+.chart-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 25px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.chart-card-label { color: var(--text-dim); font-size: 0.8rem; font-weight: 600; margin-bottom: 15px; }
+
+/* 持股表格樣式 */
+.holdings-section {
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+.holdings-header {
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-color);
+}
+.holdings-table { width: 100%; border-collapse: collapse; }
+.holdings-table th { background: rgba(255,255,255,0.02); color: var(--text-dim); font-size: 0.7rem; text-transform: uppercase; padding: 12px 25px; text-align: left; }
+.holdings-table td { padding: 18px 25px; border-bottom: 1px solid var(--border-color); text-align: left; }
+.num { text-align: right !important; font-family: 'Monaco', monospace; }
+
+/* Symbol 圖示與排版 */
+.symbol-block { display: flex; align-items: center; gap: 12px; }
+.symbol-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 10px; font-weight: 800; font-size: 1.1rem;
+}
+.symbol-name { font-weight: 700; color: #fff; }
+.symbol-shares { font-size: 0.75rem; color: var(--text-dim); }
+
+/* 下方功能按鈕 */
+.action-row {
+    display: flex;
+    gap: 15px;
+    margin-top: 2rem;
+}
+.action-btn {
+    flex: 1;
+    text-align: center;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+.action-btn.buy { background: #3b82f6; color: white; }
+.action-btn.sell { background: rgba(248, 113, 113, 0.1); color: var(--loss-red); border: 1px solid rgba(248, 113, 113, 0.2); }
+.action-btn.hist { background: var(--card-bg); color: var(--text-dim); border: 1px solid var(--border-color); }
+.action-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+/* 圖表標例 */
+.chart-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 15px; }
+.chart-legend-white .legend-item { color: #ffffff; }
+.legend-item { font-size: 0.75rem; color: var(--text-dim); display: flex; align-items: center; }
+.legend-dot { width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+
+/* History 頁面買賣顏色 */
+.buy-shares, .buy-total { color: var(--profit-green); font-weight: 600; }
+.sell-shares, .sell-total { color: var(--loss-red); font-weight: 600; }
+
+/* P&L 顏色 */
+.pnl-profit { color: var(--profit-green); font-weight: 600; }
+.pnl-loss { color: var(--loss-red); font-weight: 600; }
+
+/* History 頁面樣式 */
+.history-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.history-header h2 {
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.text-dim {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+
+.transactions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.transaction-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.transaction-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.transaction-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.transaction-symbol {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.transaction-symbol .symbol-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #4f8ef7, #2d6ade);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.transaction-symbol .symbol-name {
+    font-weight: 700;
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+.transaction-time {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+}
+
+.transaction-badge .badge-buy {
+    background: rgba(74, 222, 128, 0.1);
+    color: var(--profit-green);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.transaction-badge .badge-sell {
+    background: rgba(248, 113, 113, 0.1);
+    color: var(--loss-red);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.transaction-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.detail-label {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.detail-value {
+    font-weight: 700;
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+/* 分頁樣式 */
+.pagination-nav {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.pagination {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 5px;
+}
+
+.page-item {
+    margin: 0;
+}
+
+.page-link {
+    display: block;
+    padding: 8px 12px;
+    background: var(--card-bg);
+    color: var(--text-dim);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.page-link:hover {
+    background: rgba(79, 142, 247, 0.1);
+    color: var(--accent-blue);
+    border-color: var(--accent-blue);
+}
+
+.page-item.active .page-link {
+    background: var(--accent-blue);
+    color: white;
+    border-color: var(--accent-blue);
+}
+
+/* RWD 手機版適配 */
+@media (max-width: 768px) {
+    .chart-row { grid-template-columns: 1fr; }
+    .portfolio-total { font-size: 2rem; }
+}
+
+/* --- 登入與註冊專用樣式 --- */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+}
+
+.auth-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 40px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-header h2 {
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #fff;
+}
+
+.auth-header p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+
+/* 自定義輸入框 (Floating Labels 優化) */
+.custom-input {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid var(--border-color) !important;
+    color: #fff !important;
+    border-radius: 12px !important;
+}
+
+.custom-input:focus {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border-color: var(--accent-blue) !important;
+    box-shadow: 0 0 0 4px rgba(79, 142, 247, 0.15) !important;
+}
+
+/* 修正 Floating Label 顏色 */
+.form-floating > label {
+    color: var(--text-dim);
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+    color: var(--accent-blue);
+}
+
+/* 登入按鈕 */
+.btn-auth {
+    background: linear-gradient(135deg, #4f8ef7, #2d6ade);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-auth:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 142, 247, 0.3);
+    color: white;
+}
+
+.auth-footer {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+.auth-footer a {
+    color: var(--accent-blue);
+    text-decoration: none;
+    font-weight: 600;
+}
